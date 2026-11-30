@@ -1,0 +1,754 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- AI9's two-column toolbox: 22 slots, separated exactly as Illustrator 9
+     separates them. Slots that Inkscape folds into another tool are plain
+     buttons so they do not fight the radio state of the real tool. -->
+<interface>
+  <requires lib="gtk+" version="3.22"/>
+  <object class="GtkScrolledWindow" id="tool-toolbar">
+    <property name="visible">True</property>
+    <property name="halign">start</property>
+    <property name="vexpand">True</property>
+    <property name="hscrollbar-policy">never</property>
+    <property name="vscrollbar-policy">never</property>
+    <child>
+      <object class="GtkBox">
+        <property name="name">tool-toolbar</property>
+        <property name="visible">True</property>
+        <property name="orientation">vertical</property>
+        <property name="halign">start</property>
+        <child>
+          <object class="GtkFlowBox">
+            <property name="homogeneous">True</property>
+            <property name="visible">True</property>
+            <property name="halign">start</property>
+            <property name="valign">start</property>
+            <property name="max-children-per-line">2</property>
+            <style>
+              <class name="tight-flowbox"/>
+            </style>
+            <child>
+              <object class="GtkFlowBoxChild">
+                <property name="visible">True</property>
+                <child>
+                  <object class="GtkRadioButton" id="toolsradio">
+                    <property name="group">toolsradio</property>
+                    <property name="draw-indicator">False</property>
+                    <property name="visible">True</property>
+                    <property name="can-focus">True</property>
+                    <property name="halign">center</property>
+                    <property name="valign">center</property>
+                    <property name="action-name">win.tool-switch</property>
+                    <property name="action-target">'Select'</property>
+                    <property name="relief">none</property>
+                    <property name="tooltip-text">Selection</property>
+                    <style>
+                      <class name="square-button"/>
+                    </style>
+                    <child>
+                      <object class="GtkImage" id="icon-select">
+                        <property name="visible">True</property>
+                        <property name="icon-name">ai9tool-select</property>
+                      </object>
+                    </child>
+                  </object>
+                </child>
+              </object>
+            </child>
+            <child>
+              <object class="GtkFlowBoxChild">
+                <property name="visible">True</property>
+                <child>
+                  <object class="GtkRadioButton">
+                    <property name="group">toolsradio</property>
+                    <property name="draw-indicator">False</property>
+                    <property name="visible">True</property>
+                    <property name="can-focus">True</property>
+                    <property name="halign">center</property>
+                    <property name="valign">center</property>
+                    <property name="action-name">win.tool-switch</property>
+                    <property name="action-target">'Node'</property>
+                    <property name="relief">none</property>
+                    <property name="tooltip-text">Direct Selection</property>
+                    <style>
+                      <class name="square-button"/>
+                    </style>
+                    <child>
+                      <object class="GtkImage" id="icon-direct">
+                        <property name="visible">True</property>
+                        <property name="icon-name">ai9tool-direct</property>
+                      </object>
+                    </child>
+                  </object>
+                </child>
+              </object>
+            </child>
+            <child>
+              <object class="GtkFlowBoxChild">
+                <property name="visible">True</property>
+                <child>
+                  <object class="GtkButton">
+                    <property name="visible">True</property>
+                    <property name="can-focus">True</property>
+                    <property name="halign">center</property>
+                    <property name="valign">center</property>
+                    <property name="action-name">win.tool-switch</property>
+                    <property name="action-target">'Select'</property>
+                    <property name="relief">none</property>
+                    <property name="tooltip-text">Group Selection</property>
+                    <style>
+                      <class name="square-button"/>
+                    </style>
+                    <child>
+                      <object class="GtkImage" id="icon-group">
+                        <property name="visible">True</property>
+                        <property name="icon-name">ai9tool-group</property>
+                      </object>
+                    </child>
+                  </object>
+                </child>
+              </object>
+            </child>
+            <child>
+              <object class="GtkFlowBoxChild">
+                <property name="visible">True</property>
+                <child>
+                  <object class="GtkButton">
+                    <property name="visible">True</property>
+                    <property name="can-focus">True</property>
+                    <property name="halign">center</property>
+                    <property name="valign">center</property>
+                    <property name="action-name">win.tool-switch</property>
+                    <property name="action-target">'Select'</property>
+                    <property name="relief">none</property>
+                    <property name="tooltip-text">Lasso</property>
+                    <style>
+                      <class name="square-button"/>
+                    </style>
+                    <child>
+                      <object class="GtkImage" id="icon-lasso">
+                        <property name="visible">True</property>
+                        <property name="icon-name">ai9tool-lasso</property>
+                      </object>
+                    </child>
+                  </object>
+                </child>
+              </object>
+            </child>
+          </object>
+          <packing>
+            <property name="fill">False</property>
+          </packing>
+        </child>
+        <child>
+          <object class="GtkSeparator">
+            <property name="visible">True</property>
+          </object>
+          <packing>
+            <property name="fill">False</property>
+          </packing>
+        </child>
+        <child>
+          <object class="GtkFlowBox">
+            <property name="homogeneous">True</property>
+            <property name="visible">True</property>
+            <property name="halign">start</property>
+            <property name="valign">start</property>
+            <property name="max-children-per-line">2</property>
+            <style>
+              <class name="tight-flowbox"/>
+            </style>
+            <child>
+              <object class="GtkFlowBoxChild">
+                <property name="visible">True</property>
+                <child>
+                  <object class="GtkRadioButton">
+                    <property name="group">toolsradio</property>
+                    <property name="draw-indicator">False</property>
+                    <property name="visible">True</property>
+                    <property name="can-focus">True</property>
+                    <property name="halign">center</property>
+                    <property name="valign">center</property>
+                    <property name="action-name">win.tool-switch</property>
+                    <property name="action-target">'Pen'</property>
+                    <property name="relief">none</property>
+                    <property name="tooltip-text">Pen</property>
+                    <style>
+                      <class name="square-button"/>
+                    </style>
+                    <child>
+                      <object class="GtkImage" id="icon-pen">
+                        <property name="visible">True</property>
+                        <property name="icon-name">ai9tool-pen</property>
+                      </object>
+                    </child>
+                  </object>
+                </child>
+              </object>
+            </child>
+            <child>
+              <object class="GtkFlowBoxChild">
+                <property name="visible">True</property>
+                <child>
+                  <object class="GtkRadioButton">
+                    <property name="group">toolsradio</property>
+                    <property name="draw-indicator">False</property>
+                    <property name="visible">True</property>
+                    <property name="can-focus">True</property>
+                    <property name="halign">center</property>
+                    <property name="valign">center</property>
+                    <property name="action-name">win.tool-switch</property>
+                    <property name="action-target">'Text'</property>
+                    <property name="relief">none</property>
+                    <property name="tooltip-text">Type</property>
+                    <style>
+                      <class name="square-button"/>
+                    </style>
+                    <child>
+                      <object class="GtkImage" id="icon-type">
+                        <property name="visible">True</property>
+                        <property name="icon-name">ai9tool-type</property>
+                      </object>
+                    </child>
+                  </object>
+                </child>
+              </object>
+            </child>
+            <child>
+              <object class="GtkFlowBoxChild">
+                <property name="visible">True</property>
+                <child>
+                  <object class="GtkRadioButton">
+                    <property name="group">toolsradio</property>
+                    <property name="draw-indicator">False</property>
+                    <property name="visible">True</property>
+                    <property name="can-focus">True</property>
+                    <property name="halign">center</property>
+                    <property name="valign">center</property>
+                    <property name="action-name">win.tool-switch</property>
+                    <property name="action-target">'Arc'</property>
+                    <property name="relief">none</property>
+                    <property name="tooltip-text">Ellipse</property>
+                    <style>
+                      <class name="square-button"/>
+                    </style>
+                    <child>
+                      <object class="GtkImage" id="icon-ellipse">
+                        <property name="visible">True</property>
+                        <property name="icon-name">ai9tool-ellipse</property>
+                      </object>
+                    </child>
+                  </object>
+                </child>
+              </object>
+            </child>
+            <child>
+              <object class="GtkFlowBoxChild">
+                <property name="visible">True</property>
+                <child>
+                  <object class="GtkRadioButton">
+                    <property name="group">toolsradio</property>
+                    <property name="draw-indicator">False</property>
+                    <property name="visible">True</property>
+                    <property name="can-focus">True</property>
+                    <property name="halign">center</property>
+                    <property name="valign">center</property>
+                    <property name="action-name">win.tool-switch</property>
+                    <property name="action-target">'Rect'</property>
+                    <property name="relief">none</property>
+                    <property name="tooltip-text">Rectangle</property>
+                    <style>
+                      <class name="square-button"/>
+                    </style>
+                    <child>
+                      <object class="GtkImage" id="icon-rect">
+                        <property name="visible">True</property>
+                        <property name="icon-name">ai9tool-rect</property>
+                      </object>
+                    </child>
+                  </object>
+                </child>
+              </object>
+            </child>
+            <child>
+              <object class="GtkFlowBoxChild">
+                <property name="visible">True</property>
+                <child>
+                  <object class="GtkRadioButton">
+                    <property name="group">toolsradio</property>
+                    <property name="draw-indicator">False</property>
+                    <property name="visible">True</property>
+                    <property name="can-focus">True</property>
+                    <property name="halign">center</property>
+                    <property name="valign">center</property>
+                    <property name="action-name">win.tool-switch</property>
+                    <property name="action-target">'Calligraphic'</property>
+                    <property name="relief">none</property>
+                    <property name="tooltip-text">Paintbrush</property>
+                    <style>
+                      <class name="square-button"/>
+                    </style>
+                    <child>
+                      <object class="GtkImage" id="icon-brush">
+                        <property name="visible">True</property>
+                        <property name="icon-name">ai9tool-brush</property>
+                      </object>
+                    </child>
+                  </object>
+                </child>
+              </object>
+            </child>
+            <child>
+              <object class="GtkFlowBoxChild">
+                <property name="visible">True</property>
+                <child>
+                  <object class="GtkRadioButton">
+                    <property name="group">toolsradio</property>
+                    <property name="draw-indicator">False</property>
+                    <property name="visible">True</property>
+                    <property name="can-focus">True</property>
+                    <property name="halign">center</property>
+                    <property name="valign">center</property>
+                    <property name="action-name">win.tool-switch</property>
+                    <property name="action-target">'Pencil'</property>
+                    <property name="relief">none</property>
+                    <property name="tooltip-text">Pencil</property>
+                    <style>
+                      <class name="square-button"/>
+                    </style>
+                    <child>
+                      <object class="GtkImage" id="icon-pencil">
+                        <property name="visible">True</property>
+                        <property name="icon-name">ai9tool-pencil</property>
+                      </object>
+                    </child>
+                  </object>
+                </child>
+              </object>
+            </child>
+          </object>
+          <packing>
+            <property name="fill">False</property>
+          </packing>
+        </child>
+        <child>
+          <object class="GtkSeparator">
+            <property name="visible">True</property>
+          </object>
+          <packing>
+            <property name="fill">False</property>
+          </packing>
+        </child>
+        <child>
+          <object class="GtkFlowBox">
+            <property name="homogeneous">True</property>
+            <property name="visible">True</property>
+            <property name="halign">start</property>
+            <property name="valign">start</property>
+            <property name="max-children-per-line">2</property>
+            <style>
+              <class name="tight-flowbox"/>
+            </style>
+            <child>
+              <object class="GtkFlowBoxChild">
+                <property name="visible">True</property>
+                <child>
+                  <object class="GtkButton">
+                    <property name="visible">True</property>
+                    <property name="can-focus">True</property>
+                    <property name="halign">center</property>
+                    <property name="valign">center</property>
+                    <property name="action-name">win.tool-switch</property>
+                    <property name="action-target">'Select'</property>
+                    <property name="relief">none</property>
+                    <property name="tooltip-text">Rotate (use the Selector's rotation handles)</property>
+                    <style>
+                      <class name="square-button"/>
+                    </style>
+                    <child>
+                      <object class="GtkImage" id="icon-rotate">
+                        <property name="visible">True</property>
+                        <property name="icon-name">ai9tool-rotate</property>
+                      </object>
+                    </child>
+                  </object>
+                </child>
+              </object>
+            </child>
+            <child>
+              <object class="GtkFlowBoxChild">
+                <property name="visible">True</property>
+                <child>
+                  <object class="GtkButton">
+                    <property name="visible">True</property>
+                    <property name="can-focus">True</property>
+                    <property name="halign">center</property>
+                    <property name="valign">center</property>
+                    <property name="action-name">win.tool-switch</property>
+                    <property name="action-target">'Select'</property>
+                    <property name="relief">none</property>
+                    <property name="tooltip-text">Free Transform (use the Selector)</property>
+                    <style>
+                      <class name="square-button"/>
+                    </style>
+                    <child>
+                      <object class="GtkImage" id="icon-free-transform">
+                        <property name="visible">True</property>
+                        <property name="icon-name">ai9tool-free-transform</property>
+                      </object>
+                    </child>
+                  </object>
+                </child>
+              </object>
+            </child>
+            <child>
+              <object class="GtkFlowBoxChild">
+                <property name="visible">True</property>
+                <child>
+                  <object class="GtkButton">
+                    <property name="visible">True</property>
+                    <property name="can-focus">True</property>
+                    <property name="halign">center</property>
+                    <property name="valign">center</property>
+                    <property name="action-name">win.tool-switch</property>
+                    <property name="action-target">'Select'</property>
+                    <property name="relief">none</property>
+                    <property name="tooltip-text">Reflect (use the Selector)</property>
+                    <style>
+                      <class name="square-button"/>
+                    </style>
+                    <child>
+                      <object class="GtkImage" id="icon-reflect">
+                        <property name="visible">True</property>
+                        <property name="icon-name">ai9tool-reflect</property>
+                      </object>
+                    </child>
+                  </object>
+                </child>
+              </object>
+            </child>
+            <child>
+              <object class="GtkFlowBoxChild">
+                <property name="visible">True</property>
+                <child>
+                  <object class="GtkButton">
+                    <property name="visible">True</property>
+                    <property name="can-focus">True</property>
+                    <property name="halign">center</property>
+                    <property name="valign">center</property>
+                    <property name="action-name">win.tool-switch</property>
+                    <property name="action-target">'Select'</property>
+                    <property name="relief">none</property>
+                    <property name="tooltip-text">Scale (use the Selector)</property>
+                    <style>
+                      <class name="square-button"/>
+                    </style>
+                    <child>
+                      <object class="GtkImage" id="icon-scale">
+                        <property name="visible">True</property>
+                        <property name="icon-name">ai9tool-scale</property>
+                      </object>
+                    </child>
+                  </object>
+                </child>
+              </object>
+            </child>
+          </object>
+          <packing>
+            <property name="fill">False</property>
+          </packing>
+        </child>
+        <child>
+          <object class="GtkSeparator">
+            <property name="visible">True</property>
+          </object>
+          <packing>
+            <property name="fill">False</property>
+          </packing>
+        </child>
+        <child>
+          <object class="GtkFlowBox">
+            <property name="homogeneous">True</property>
+            <property name="visible">True</property>
+            <property name="halign">start</property>
+            <property name="valign">start</property>
+            <property name="max-children-per-line">2</property>
+            <style>
+              <class name="tight-flowbox"/>
+            </style>
+            <child>
+              <object class="GtkFlowBoxChild">
+                <property name="visible">True</property>
+                <child>
+                  <object class="GtkRadioButton">
+                    <property name="group">toolsradio</property>
+                    <property name="draw-indicator">False</property>
+                    <property name="visible">True</property>
+                    <property name="can-focus">True</property>
+                    <property name="halign">center</property>
+                    <property name="valign">center</property>
+                    <property name="action-name">win.tool-switch</property>
+                    <property name="action-target">'LPETool'</property>
+                    <property name="relief">none</property>
+                    <property name="tooltip-text">Blend (LPE tool)</property>
+                    <style>
+                      <class name="square-button"/>
+                    </style>
+                    <child>
+                      <object class="GtkImage" id="icon-blend">
+                        <property name="visible">True</property>
+                        <property name="icon-name">ai9tool-blend</property>
+                      </object>
+                    </child>
+                  </object>
+                </child>
+              </object>
+            </child>
+            <child>
+              <object class="GtkFlowBoxChild">
+                <property name="visible">True</property>
+                <child>
+                  <object class="GtkRadioButton">
+                    <property name="group">toolsradio</property>
+                    <property name="draw-indicator">False</property>
+                    <property name="visible">True</property>
+                    <property name="can-focus">True</property>
+                    <property name="halign">center</property>
+                    <property name="valign">center</property>
+                    <property name="action-name">win.tool-switch</property>
+                    <property name="action-target">'Pages'</property>
+                    <property name="relief">none</property>
+                    <property name="tooltip-text">Graph (Pages tool)</property>
+                    <style>
+                      <class name="square-button"/>
+                    </style>
+                    <child>
+                      <object class="GtkImage" id="icon-graph">
+                        <property name="visible">True</property>
+                        <property name="icon-name">ai9tool-graph</property>
+                      </object>
+                    </child>
+                  </object>
+                </child>
+              </object>
+            </child>
+          </object>
+          <packing>
+            <property name="fill">False</property>
+          </packing>
+        </child>
+        <child>
+          <object class="GtkSeparator">
+            <property name="visible">True</property>
+          </object>
+          <packing>
+            <property name="fill">False</property>
+          </packing>
+        </child>
+        <child>
+          <object class="GtkFlowBox">
+            <property name="homogeneous">True</property>
+            <property name="visible">True</property>
+            <property name="halign">start</property>
+            <property name="valign">start</property>
+            <property name="max-children-per-line">2</property>
+            <style>
+              <class name="tight-flowbox"/>
+            </style>
+            <child>
+              <object class="GtkFlowBoxChild">
+                <property name="visible">True</property>
+                <child>
+                  <object class="GtkRadioButton">
+                    <property name="group">toolsradio</property>
+                    <property name="draw-indicator">False</property>
+                    <property name="visible">True</property>
+                    <property name="can-focus">True</property>
+                    <property name="halign">center</property>
+                    <property name="valign">center</property>
+                    <property name="action-name">win.tool-switch</property>
+                    <property name="action-target">'Gradient'</property>
+                    <property name="relief">none</property>
+                    <property name="tooltip-text">Gradient</property>
+                    <style>
+                      <class name="square-button"/>
+                    </style>
+                    <child>
+                      <object class="GtkImage" id="icon-gradient">
+                        <property name="visible">True</property>
+                        <property name="icon-name">ai9tool-gradient</property>
+                      </object>
+                    </child>
+                  </object>
+                </child>
+              </object>
+            </child>
+            <child>
+              <object class="GtkFlowBoxChild">
+                <property name="visible">True</property>
+                <child>
+                  <object class="GtkRadioButton">
+                    <property name="group">toolsradio</property>
+                    <property name="draw-indicator">False</property>
+                    <property name="visible">True</property>
+                    <property name="can-focus">True</property>
+                    <property name="halign">center</property>
+                    <property name="valign">center</property>
+                    <property name="action-name">win.tool-switch</property>
+                    <property name="action-target">'Mesh'</property>
+                    <property name="relief">none</property>
+                    <property name="tooltip-text">Mesh</property>
+                    <style>
+                      <class name="square-button"/>
+                    </style>
+                    <child>
+                      <object class="GtkImage" id="icon-mesh">
+                        <property name="visible">True</property>
+                        <property name="icon-name">ai9tool-mesh</property>
+                      </object>
+                    </child>
+                  </object>
+                </child>
+              </object>
+            </child>
+            <child>
+              <object class="GtkFlowBoxChild">
+                <property name="visible">True</property>
+                <child>
+                  <object class="GtkRadioButton">
+                    <property name="group">toolsradio</property>
+                    <property name="draw-indicator">False</property>
+                    <property name="visible">True</property>
+                    <property name="can-focus">True</property>
+                    <property name="halign">center</property>
+                    <property name="valign">center</property>
+                    <property name="action-name">win.tool-switch</property>
+                    <property name="action-target">'Dropper'</property>
+                    <property name="relief">none</property>
+                    <property name="tooltip-text">Eyedropper</property>
+                    <style>
+                      <class name="square-button"/>
+                    </style>
+                    <child>
+                      <object class="GtkImage" id="icon-eyedropper">
+                        <property name="visible">True</property>
+                        <property name="icon-name">ai9tool-eyedropper</property>
+                      </object>
+                    </child>
+                  </object>
+                </child>
+              </object>
+            </child>
+            <child>
+              <object class="GtkFlowBoxChild">
+                <property name="visible">True</property>
+                <child>
+                  <object class="GtkRadioButton">
+                    <property name="group">toolsradio</property>
+                    <property name="draw-indicator">False</property>
+                    <property name="visible">True</property>
+                    <property name="can-focus">True</property>
+                    <property name="halign">center</property>
+                    <property name="valign">center</property>
+                    <property name="action-name">win.tool-switch</property>
+                    <property name="action-target">'Eraser'</property>
+                    <property name="relief">none</property>
+                    <property name="tooltip-text">Scissors (Eraser tool)</property>
+                    <style>
+                      <class name="square-button"/>
+                    </style>
+                    <child>
+                      <object class="GtkImage" id="icon-scissors">
+                        <property name="visible">True</property>
+                        <property name="icon-name">ai9tool-scissors</property>
+                      </object>
+                    </child>
+                  </object>
+                </child>
+              </object>
+            </child>
+          </object>
+          <packing>
+            <property name="fill">False</property>
+          </packing>
+        </child>
+        <child>
+          <object class="GtkSeparator">
+            <property name="visible">True</property>
+          </object>
+          <packing>
+            <property name="fill">False</property>
+          </packing>
+        </child>
+        <child>
+          <object class="GtkFlowBox">
+            <property name="homogeneous">True</property>
+            <property name="visible">True</property>
+            <property name="halign">start</property>
+            <property name="valign">start</property>
+            <property name="max-children-per-line">2</property>
+            <style>
+              <class name="tight-flowbox"/>
+            </style>
+            <child>
+              <object class="GtkFlowBoxChild">
+                <property name="visible">True</property>
+                <child>
+                  <object class="GtkButton">
+                    <property name="visible">True</property>
+                    <property name="can-focus">True</property>
+                    <property name="halign">center</property>
+                    <property name="valign">center</property>
+                    <property name="action-name">win.tool-switch</property>
+                    <property name="action-target">'Select'</property>
+                    <property name="relief">none</property>
+                    <property name="tooltip-text">Hand (hold Space with the Selector)</property>
+                    <style>
+                      <class name="square-button"/>
+                    </style>
+                    <child>
+                      <object class="GtkImage" id="icon-hand">
+                        <property name="visible">True</property>
+                        <property name="icon-name">ai9tool-hand</property>
+                      </object>
+                    </child>
+                  </object>
+                </child>
+              </object>
+            </child>
+            <child>
+              <object class="GtkFlowBoxChild">
+                <property name="visible">True</property>
+                <child>
+                  <object class="GtkRadioButton">
+                    <property name="group">toolsradio</property>
+                    <property name="draw-indicator">False</property>
+                    <property name="visible">True</property>
+                    <property name="can-focus">True</property>
+                    <property name="halign">center</property>
+                    <property name="valign">center</property>
+                    <property name="action-name">win.tool-switch</property>
+                    <property name="action-target">'Zoom'</property>
+                    <property name="relief">none</property>
+                    <property name="tooltip-text">Zoom</property>
+                    <style>
+                      <class name="square-button"/>
+                    </style>
+                    <child>
+                      <object class="GtkImage" id="icon-zoom">
+                        <property name="visible">True</property>
+                        <property name="icon-name">ai9tool-zoom</property>
+                      </object>
+                    </child>
+                  </object>
+                </child>
+              </object>
+            </child>
+          </object>
+          <packing>
+            <property name="fill">False</property>
+          </packing>
+        </child>
+      </object>
+    </child>
+  </object>
+</interface>
